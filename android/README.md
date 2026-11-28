@@ -35,7 +35,7 @@ O que cada página nova faz (`ui/CarePages.kt`, `ui/EpisodeForm.kt`):
   Regras do ouvinte em `ListenerConfig` (`agent/Agent.kt`), com teste.
 - **Ajustes**: modo do aviso, "Funcionar com a tela fechada", cadastro, Health Connect, simulação, agente e sintomas criados.
 
-### Novidades da v0.6.0 (pensadas para POCO X5 + Galaxy Watch 8)
+### Novidades da v0.6.0 (celulares Android, inclusive Xiaomi/POCO, + Galaxy Watch 8)
 
 - **Variabilidade cardíaca (HRV) ao vivo** (`shared/.../Hrv.kt`, `HrvEngine`, com testes): o relógio lê o intervalo
   entre batidas pelo sensor do sistema e, se ele não entregar, pelo Samsung Health Sensor SDK (`HEART_RATE_CONTINUOUS`,
