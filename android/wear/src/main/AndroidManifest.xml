@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <!-- Batimentos: BODY_SENSORS até o Wear OS 5; no Wear OS 6 (Galaxy Watch 8) a permissão é READ_HEART_RATE -->
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <!-- Suor (EDA) e temperatura da pele pelo Samsung Health Sensor SDK, no Wear OS 6 -->
+    <uses-permission android:name="com.samsung.android.hardware.sensormanager.permission.READ_ADDITIONAL_HEALTH_DATA" />
+    <uses-permission android:name="android.permission.health.READ_SKIN_TEMPERATURE" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- Monitoramento contínuo com a tela apagada -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="NeuroSense"
+        android:theme="@android:style/Theme.DeviceDefault">
+
+        <!-- Depende do app do celular (não é independente) -->
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Lê os sensores e envia ao celular -->
+        <service
+            android:name=".SensorService"
+            android:exported="false"
+            android:foregroundServiceType="health" />
+
+        <!-- Recebe do celular o estado do corpo e o próximo remédio -->
+        <service android:name=".StateListener" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/ns/state" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/ns/alert" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

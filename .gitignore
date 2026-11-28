@@ -1,0 +1,12 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+.claude/
+_planejamento_local/

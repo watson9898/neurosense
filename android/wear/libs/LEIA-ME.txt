@@ -1,0 +1,11 @@
+Coloque aqui o arquivo samsung-health-sensor-api.aar (Samsung Health Sensor SDK 1.4.0 ou mais novo).
+
+Para que serve: liga o sensor de suor (EDA) e a temperatura contínua da pele do Galaxy Watch 8.
+Onde baixar: https://developer.samsung.com/health/sensor/overview.html (botão de download do SDK; pede conta Samsung).
+Depois: recompile (.\gradlew.bat :wear:assembleDebug) e reinstale o app no relógio.
+
+No relógio, ative o modo desenvolvedor do serviço de sensores (sem isso a Samsung bloqueia apps não cadastrados):
+Configurações > Apps > Health Sensor Service (ou Health Platform) > toque cerca de 10 vezes no título >
+botão "Developer mode" > aceite os termos e ligue.
+
+Sem este arquivo o app compila e funciona normalmente, só sem suor e temperatura da pele.
